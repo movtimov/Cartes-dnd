@@ -150,6 +150,24 @@
             box-shadow: 0 15px 40px rgba(220, 20, 60, 0.4);
         }
         
+        .card.dice {
+            border-color: rgba(116, 185, 255, 0.3);
+        }
+        
+        .card.dice:hover {
+            border-color: #74b9ff;
+            box-shadow: 0 15px 40px rgba(116, 185, 255, 0.4);
+        }
+        
+        .card.dice .card-icon {
+            animation: diceFloat 3s ease-in-out infinite;
+        }
+        
+        @keyframes diceFloat {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-8px) rotate(10deg); }
+        }
+        
         footer {
             text-align: center;
             margin-top: 60px;
@@ -213,21 +231,23 @@
                 </div>
             </a>
             
+            <!-- Carte Lanceur de Dés -->
+            <a href="dice_roller.html" class="card dice">
+                <div class="card-content">
+                    <div class="card-icon">🎲</div>
+                    <h2 class="card-title">Lanceur de Dés</h2>
+                    <p class="card-description">
+                        Lancez tous vos dés avec des animations visuelles ! 
+                        D4, D6, D8, D10, D12, D20, D100 et même le légendaire D10000.
+                    </p>
+                    <div class="card-badge">Outils • D4-D10000</div>
+                </div>
+            </a>
+            
             <!-- Cartes pour futures pages -->
             <a href="#" class="card" style="opacity: 0.5; cursor: not-allowed;">
                 <div class="card-content">
                     <div class="card-icon">📜</div>
-                    <h2 class="card-title">À venir...</h2>
-                    <p class="card-description">
-                        Plus de contenu D&D bientôt disponible !
-                    </p>
-                    <div class="card-badge">En développement</div>
-                </div>
-            </a>
-            
-            <a href="#" class="card" style="opacity: 0.5; cursor: not-allowed;">
-                <div class="card-content">
-                    <div class="card-icon">🗡️</div>
                     <h2 class="card-title">À venir...</h2>
                     <p class="card-description">
                         Plus de contenu D&D bientôt disponible !
