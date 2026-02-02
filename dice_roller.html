@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lanceur de Dés - D&D</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Crimson Text', Georgia, serif;
+            background: linear-gradient(135deg, #0f0c29, #1a1a2e, #16213e);
+            color: #e0e0e0;
+            min-height: 100vh;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+        
+        /* Animated background particles */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 0;
+        }
+        
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: rgba(240, 208, 144, 0.3);
+            border-radius: 50%;
+            animation: float 15s infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-100vh) rotate(720deg); opacity: 0; }
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+        
+        header {
+            text-align: center;
+            padding: 30px 20px;
+            margin-bottom: 30px;
+        }
+        
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            padding: 10px 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid #f0d090;
+            color: #f0d090;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: all 0.3s;
+            font-family: 'Cinzel', serif;
+        }
+        
+        .back-link:hover {
+            background: rgba(240, 208, 144, 0.2);
+            transform: translateX(-5px);
+            box-shadow: 0 0 20px rgba(240, 208, 144, 0.3);
+        }
+        
+        h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 3em;
+            color: #f0d090;
+            text-shadow: 0 0 30px rgba(240, 208, 144, 0.5), 3px 3px 6px rgba(0,0,0,0.8);
+            margin-bottom: 10px;
+            letter-spacing: 3px;
+        }
+        
+        .subtitle {
+            font-size: 1.2em;
+            color: #b0b0b0;
+            font-style: italic;
+        }
+        
+        /* Dice Selection Grid */
+        .dice-selection {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .dice-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(240, 208, 144, 0.3);
+            border-radius: 15px;
+            padding: 20px 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .dice-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(240, 208, 144, 0.2), transparent);
+            transition: left 0.5s;
+        }
+        
+        .dice-btn:hover::before {
+            left: 100%;
+        }
+        
+        .dice-btn:hover {
+            border-color: #f0d090;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(240, 208, 144, 0.3);
+        }
+        
+        .dice-btn.selected {
+            border-color: #f0d090;
+            background: rgba(240, 208, 144, 0.15);
+            box-shadow: 0 0 20px rgba(240, 208, 144, 0.4);
+        }
+        
+        .dice-icon {
+            font-size: 2.5em;
+            margin-bottom: 8px;
+            display: block;
+        }
+        
+        .dice-name {
+            font-family: 'Cinzel', serif;
+            font-size: 1.3em;
+            color: #f0d090;
+            font-weight: bold;
+        }
+        
+        .dice-range {
+            font-size: 0.85em;
+            color: #888;
+            margin-top: 5px;
+        }
+        
+        /* Controls Section */
+        .controls {
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(240, 208, 144, 0.2);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .control-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+        
+        .control-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .control-group label {
+            font-family: 'Cinzel', serif;
+            color: #f0d090;
+            font-size: 1.1em;
+        }
+        
+        .number-input {
+            width: 80px;
+            padding: 12px;
+            font-size: 1.2em;
+            text-align: center;
+            background: rgba(0, 0, 0, 0.4);
+            border: 2px solid rgba(240, 208, 144, 0.4);
+            border-radius: 10px;
+            color: #fff;
+            font-family: 'Cinzel', serif;
+        }
+        
+        .number-input:focus {
+            outline: none;
+            border-color: #f0d090;
+            box-shadow: 0 0 15px rgba(240, 208, 144, 0.3);
+        }
+        
+        .modifier-input {
+            width: 100px;
+        }
+        
+        .roll-btn {
+            background: linear-gradient(135deg, #f0d090, #c9a227);
+            border: none;
+            border-radius: 15px;
+            padding: 18px 50px;
+            font-family: 'Cinzel', serif;
+            font-size: 1.4em;
+            font-weight: bold;
+            color: #1a1a2e;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        
+        .roll-btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+        
+        .roll-btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+        
+        .roll-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 40px rgba(240, 208, 144, 0.5);
+        }
+        
+        .roll-btn:active {
+            transform: scale(0.98);
+        }
+        
+        .roll-btn span {
+            position: relative;
+            z-index: 1;
+        }
+        
+        /* Rolling Area */
+        .rolling-area {
+            background: linear-gradient(135deg, rgba(0, 0, 0, 0.4), rgba(20, 20, 40, 0.6));
+            border: 3px solid rgba(240, 208, 144, 0.3);
+            border-radius: 25px;
+            min-height: 300px;
+            padding: 30px;
+            margin-bottom: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .rolling-area::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(ellipse at center, rgba(240, 208, 144, 0.05) 0%, transparent 70%);
+            pointer-events: none;
+        }
+        
+        .dice-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+            align-items: center;
+            min-height: 200px;
+        }
+        
+        .dice-result {
+            position: relative;
+            perspective: 1000px;
+        }
+        
+        .dice-3d {
+            width: 80px;
+            height: 80px;
+            position: relative;
+            transform-style: preserve-3d;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Cinzel', serif;
+            font-size: 2em;
+            font-weight: bold;
+            color: #1a1a2e;
+            text-shadow: 1px 1px 2px rgba(255,255,255,0.3);
+        }
+        
+        .dice-3d.rolling {
+            animation: diceRoll 0.8s ease-out;
+        }
+        
+        @keyframes diceRoll {
+            0% { transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg) scale(0.5); opacity: 0; }
+            25% { transform: rotateX(180deg) rotateY(90deg) rotateZ(45deg) scale(1.2); }
+            50% { transform: rotateX(360deg) rotateY(180deg) rotateZ(90deg) scale(1.1); }
+            75% { transform: rotateX(540deg) rotateY(270deg) rotateZ(135deg) scale(1.05); }
+            100% { transform: rotateX(720deg) rotateY(360deg) rotateZ(180deg) scale(1); opacity: 1; }
+        }
+        
+        /* Dice shapes */
+        .dice-d4 {
+            background: linear-gradient(135deg, #ff6b6b, #c0392b);
+            clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+            width: 70px;
+            height: 70px;
+        }
+        
+        .dice-d6 {
+            background: linear-gradient(135deg, #74b9ff, #0984e3);
+            border-radius: 12px;
+            box-shadow: inset -3px -3px 10px rgba(0,0,0,0.3), inset 3px 3px 10px rgba(255,255,255,0.2);
+        }
+        
+        .dice-d8 {
+            background: linear-gradient(135deg, #a29bfe, #6c5ce7);
+            clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+        }
+        
+        .dice-d10 {
+            background: linear-gradient(135deg, #fd79a8, #e84393);
+            clip-path: polygon(50% 0%, 90% 35%, 75% 100%, 25% 100%, 10% 35%);
+        }
+        
+        .dice-d12 {
+            background: linear-gradient(135deg, #55efc4, #00b894);
+            clip-path: polygon(50% 0%, 85% 20%, 100% 60%, 75% 100%, 25% 100%, 0% 60%, 15% 20%);
+        }
+        
+        .dice-d20 {
+            background: linear-gradient(135deg, #f0d090, #c9a227);
+            clip-path: polygon(50% 0%, 93% 25%, 93% 75%, 50% 100%, 7% 75%, 7% 25%);
+            width: 90px;
+            height: 90px;
+            font-size: 2.2em;
+        }
+        
+        .dice-d100 {
+            background: linear-gradient(135deg, #dfe6e9, #b2bec3);
+            border-radius: 50%;
+            width: 85px;
+            height: 85px;
+        }
+        
+        .dice-d10000 {
+            background: linear-gradient(135deg, #fd79a8, #e84393, #a29bfe, #6c5ce7);
+            border-radius: 50%;
+            width: 100px;
+            height: 100px;
+            font-size: 1.5em;
+            box-shadow: 0 0 30px rgba(232, 67, 147, 0.5);
+        }
+        
+        .dice-label {
+            position: absolute;
+            bottom: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.8em;
+            color: #f0d090;
+            font-family: 'Cinzel', serif;
+            white-space: nowrap;
+        }
+        
+        /* Results Section */
+        .results {
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(240, 208, 144, 0.2);
+            border-radius: 20px;
+            padding: 25px;
+            text-align: center;
+        }
+        
+        .total-result {
+            font-family: 'Cinzel', serif;
+            font-size: 4em;
+            color: #f0d090;
+            text-shadow: 0 0 30px rgba(240, 208, 144, 0.7);
+            margin-bottom: 10px;
+            animation: pulseGlow 2s infinite;
+        }
+        
+        @keyframes pulseGlow {
+            0%, 100% { text-shadow: 0 0 30px rgba(240, 208, 144, 0.7); }
+            50% { text-shadow: 0 0 50px rgba(240, 208, 144, 1), 0 0 80px rgba(240, 208, 144, 0.5); }
+        }
+        
+        .result-breakdown {
+            font-size: 1.1em;
+            color: #b0b0b0;
+            margin-bottom: 15px;
+        }
+        
+        .result-breakdown .rolls {
+            color: #74b9ff;
+        }
+        
+        .result-breakdown .modifier {
+            color: #55efc4;
+        }
+        
+        .result-history {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(240, 208, 144, 0.2);
+        }
+        
+        .history-title {
+            font-family: 'Cinzel', serif;
+            color: #f0d090;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+        
+        .history-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            max-height: 150px;
+            overflow-y: auto;
+        }
+        
+        .history-item {
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(240, 208, 144, 0.2);
+            border-radius: 8px;
+            padding: 8px 15px;
+            font-size: 0.9em;
+        }
+        
+        .history-item .dice-type {
+            color: #74b9ff;
+        }
+        
+        .history-item .result {
+            color: #f0d090;
+            font-weight: bold;
+        }
+        
+        /* D10000 Special Section */
+        .special-section {
+            margin-top: 30px;
+            padding: 25px;
+            background: linear-gradient(135deg, rgba(232, 67, 147, 0.1), rgba(162, 155, 254, 0.1));
+            border: 2px solid rgba(232, 67, 147, 0.3);
+            border-radius: 20px;
+        }
+        
+        .special-title {
+            font-family: 'Cinzel', serif;
+            font-size: 1.5em;
+            color: #fd79a8;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        
+        .special-description {
+            color: #b0b0b0;
+            text-align: center;
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+        
+        .d10000-btn {
+            background: linear-gradient(135deg, #fd79a8, #e84393);
+            border: none;
+            border-radius: 15px;
+            padding: 15px 40px;
+            font-family: 'Cinzel', serif;
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #fff;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: block;
+            margin: 0 auto;
+        }
+        
+        .d10000-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 40px rgba(232, 67, 147, 0.5);
+        }
+        
+        /* Clear button */
+        .clear-btn {
+            background: transparent;
+            border: 2px solid rgba(239, 68, 68, 0.5);
+            color: #ef4444;
+            padding: 10px 25px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-family: 'Cinzel', serif;
+            transition: all 0.3s;
+            margin-top: 15px;
+        }
+        
+        .clear-btn:hover {
+            background: rgba(239, 68, 68, 0.2);
+            border-color: #ef4444;
+        }
+        
+        /* Critical hit/miss animations */
+        .critical-hit {
+            animation: criticalHit 0.5s ease-out;
+        }
+        
+        @keyframes criticalHit {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.3); filter: brightness(1.5); }
+        }
+        
+        .critical-miss {
+            animation: criticalMiss 0.5s ease-out;
+        }
+        
+        @keyframes criticalMiss {
+            0%, 100% { transform: scale(1); }
+            25% { transform: translateX(-10px) rotate(-5deg); }
+            75% { transform: translateX(10px) rotate(5deg); }
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2em;
+            }
+            
+            .dice-selection {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            
+            .dice-btn {
+                padding: 15px 10px;
+            }
+            
+            .dice-icon {
+                font-size: 2em;
+            }
+            
+            .dice-name {
+                font-size: 1em;
+            }
+            
+            .control-row {
+                flex-direction: column;
+            }
+            
+            .total-result {
+                font-size: 3em;
+            }
+        }
+        
+        /* Footer */
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            color: #666;
+            border-top: 1px solid rgba(240, 208, 144, 0.2);
+        }
+        
+        footer a {
+            color: #f0d090;
+            text-decoration: none;
+        }
+        
+        footer a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated particles background -->
+    <div class="particles" id="particles"></div>
+    
+    <div class="container">
+        <a href="index.html" class="back-link">← Retour au Hub</a>
+        
+        <header>
+            <h1>🎲 Lanceur de Dés 🎲</h1>
+            <p class="subtitle">Que les dieux de la fortune vous soient favorables !</p>
+        </header>
+        
+        <!-- Dice Selection -->
+        <div class="dice-selection">
+            <div class="dice-btn" data-dice="d4" onclick="selectDice('d4')">
+                <span class="dice-icon">🔺</span>
+                <span class="dice-name">D4</span>
+                <span class="dice-range">1-4</span>
+            </div>
+            <div class="dice-btn" data-dice="d6" onclick="selectDice('d6')">
+                <span class="dice-icon">🎲</span>
+                <span class="dice-name">D6</span>
+                <span class="dice-range">1-6</span>
+            </div>
+            <div class="dice-btn" data-dice="d8" onclick="selectDice('d8')">
+                <span class="dice-icon">💎</span>
+                <span class="dice-name">D8</span>
+                <span class="dice-range">1-8</span>
+            </div>
+            <div class="dice-btn" data-dice="d10" onclick="selectDice('d10')">
+                <span class="dice-icon">⬡</span>
+                <span class="dice-name">D10</span>
+                <span class="dice-range">1-10</span>
+            </div>
+            <div class="dice-btn" data-dice="d12" onclick="selectDice('d12')">
+                <span class="dice-icon">⬢</span>
+                <span class="dice-name">D12</span>
+                <span class="dice-range">1-12</span>
+            </div>
+            <div class="dice-btn selected" data-dice="d20" onclick="selectDice('d20')">
+                <span class="dice-icon">⚀</span>
+                <span class="dice-name">D20</span>
+                <span class="dice-range">1-20</span>
+            </div>
+            <div class="dice-btn" data-dice="d100" onclick="selectDice('d100')">
+                <span class="dice-icon">🔮</span>
+                <span class="dice-name">D100</span>
+                <span class="dice-range">1-100</span>
+            </div>
+        </div>
+        
+        <!-- Controls -->
+        <div class="controls">
+            <div class="control-row">
+                <div class="control-group">
+                    <label for="diceCount">Nombre de dés :</label>
+                    <input type="number" id="diceCount" class="number-input" value="1" min="1" max="20">
+                </div>
+                <div class="control-group">
+                    <label for="modifier">Modificateur :</label>
+                    <input type="number" id="modifier" class="number-input modifier-input" value="0">
+                </div>
+            </div>
+            <div class="control-row">
+                <button class="roll-btn" onclick="rollDice()">
+                    <span>🎲 Lancer !</span>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Rolling Area -->
+        <div class="rolling-area">
+            <div class="dice-container" id="diceContainer">
+                <p style="color: #666; font-style: italic;">Sélectionnez un dé et cliquez sur "Lancer !"</p>
+            </div>
+        </div>
+        
+        <!-- Results -->
+        <div class="results">
+            <div class="total-result" id="totalResult">—</div>
+            <div class="result-breakdown" id="resultBreakdown"></div>
+            
+            <div class="result-history">
+                <h3 class="history-title">📜 Historique des lancers</h3>
+                <div class="history-list" id="historyList">
+                    <p style="color: #666; font-style: italic;">Aucun lancer effectué</p>
+                </div>
+            </div>
+            <button class="clear-btn" onclick="clearHistory()">🗑️ Effacer l'historique</button>
+        </div>
+        
+        <!-- D10000 Special Section -->
+        <div class="special-section">
+            <h2 class="special-title">✨ D10000 - Le Dé Légendaire ✨</h2>
+            <p class="special-description">
+                Un lancer épique utilisant D100 × 100 + D100 pour générer un nombre entre 1 et 10 000.<br>
+                Parfait pour les tables de rencontres aléatoires complexes ou les décisions du destin !
+            </p>
+            <button class="d10000-btn" onclick="rollD10000()">
+                🌟 Lancer le D10000 🌟
+            </button>
+        </div>
+        
+        <footer>
+            <p>Contenu basé sur Dungeons & Dragons 5e</p>
+            <p>© Wizards of the Coast • Créé par un fan pour des fans</p>
+        </footer>
+    </div>
+    
+    <script>
+        // State
+        let selectedDice = 'd20';
+        let rollHistory = [];
+        
+        // Dice configurations
+        const diceConfig = {
+            d4: { max: 4, class: 'dice-d4', icon: '▲' },
+            d6: { max: 6, class: 'dice-d6', icon: '⬜' },
+            d8: { max: 8, class: 'dice-d8', icon: '◆' },
+            d10: { max: 10, class: 'dice-d10', icon: '⬠' },
+            d12: { max: 12, class: 'dice-d12', icon: '⬡' },
+            d20: { max: 20, class: 'dice-d20', icon: '⬢' },
+            d100: { max: 100, class: 'dice-d100', icon: '●' }
+        };
+        
+        // Create floating particles
+        function createParticles() {
+            const container = document.getElementById('particles');
+            for (let i = 0; i < 50; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 15 + 's';
+                particle.style.animationDuration = (10 + Math.random() * 10) + 's';
+                container.appendChild(particle);
+            }
+        }
+        
+        // Select dice type
+        function selectDice(dice) {
+            selectedDice = dice;
+            
+            // Update UI
+            document.querySelectorAll('.dice-btn').forEach(btn => {
+                btn.classList.remove('selected');
+            });
+            document.querySelector(`[data-dice="${dice}"]`).classList.add('selected');
+        }
+        
+        // Roll a single die
+        function rollSingleDie(max) {
+            return Math.floor(Math.random() * max) + 1;
+        }
+        
+        // Main roll function
+        function rollDice() {
+            const count = parseInt(document.getElementById('diceCount').value) || 1;
+            const modifier = parseInt(document.getElementById('modifier').value) || 0;
+            const config = diceConfig[selectedDice];
+            
+            // Limit dice count
+            const actualCount = Math.min(Math.max(count, 1), 20);
+            
+            // Roll all dice
+            const rolls = [];
+            for (let i = 0; i < actualCount; i++) {
+                rolls.push(rollSingleDie(config.max));
+            }
+            
+            const sum = rolls.reduce((a, b) => a + b, 0);
+            const total = sum + modifier;
+            
+            // Display rolling animation
+            displayRollingDice(rolls, config, modifier, total);
+            
+            // Add to history
+            addToHistory(selectedDice.toUpperCase(), actualCount, rolls, modifier, total);
+        }
+        
+        // Display dice with animation
+        function displayRollingDice(rolls, config, modifier, total) {
+            const container = document.getElementById('diceContainer');
+            container.innerHTML = '';
+            
+            rolls.forEach((roll, index) => {
+                const diceWrapper = document.createElement('div');
+                diceWrapper.className = 'dice-result';
+                
+                const dice = document.createElement('div');
+                dice.className = `dice-3d ${config.class} rolling`;
+                dice.style.animationDelay = `${index * 0.1}s`;
+                
+                // Check for critical (d20 only)
+                let isCrit = false;
+                let isCritMiss = false;
+                if (selectedDice === 'd20') {
+                    if (roll === 20) isCrit = true;
+                    if (roll === 1) isCritMiss = true;
+                }
+                
+                // Show result after animation
+                setTimeout(() => {
+                    dice.textContent = roll;
+                    dice.classList.remove('rolling');
+                    
+                    if (isCrit) {
+                        dice.classList.add('critical-hit');
+                        dice.style.boxShadow = '0 0 30px #f0d090, 0 0 60px #f0d090';
+                    }
+                    if (isCritMiss) {
+                        dice.classList.add('critical-miss');
+                        dice.style.boxShadow = '0 0 30px #ef4444, 0 0 60px #ef4444';
+                    }
+                }, 800 + index * 100);
+                
+                const label = document.createElement('div');
+                label.className = 'dice-label';
+                label.textContent = selectedDice.toUpperCase();
+                
+                diceWrapper.appendChild(dice);
+                diceWrapper.appendChild(label);
+                container.appendChild(diceWrapper);
+            });
+            
+            // Update result display
+            const totalDisplay = document.getElementById('totalResult');
+            const breakdownDisplay = document.getElementById('resultBreakdown');
+            
+            setTimeout(() => {
+                totalDisplay.textContent = total;
+                
+                let breakdown = `<span class="rolls">[${rolls.join(' + ')}]</span> = ${rolls.reduce((a,b) => a+b, 0)}`;
+                if (modifier !== 0) {
+                    breakdown += ` <span class="modifier">${modifier >= 0 ? '+' : ''}${modifier}</span>`;
+                }
+                breakdownDisplay.innerHTML = breakdown;
+                
+                // Check for nat 20 or nat 1
+                if (selectedDice === 'd20' && rolls.length === 1) {
+                    if (rolls[0] === 20) {
+                        totalDisplay.style.color = '#f0d090';
+                        breakdownDisplay.innerHTML += ' <strong style="color: #f0d090;">✨ CRITIQUE !</strong>';
+                    } else if (rolls[0] === 1) {
+                        totalDisplay.style.color = '#ef4444';
+                        breakdownDisplay.innerHTML += ' <strong style="color: #ef4444;">💀 ÉCHEC CRITIQUE !</strong>';
+                    } else {
+                        totalDisplay.style.color = '#f0d090';
+                    }
+                }
+            }, 800 + rolls.length * 100);
+        }
+        
+        // D10000 roll
+        function rollD10000() {
+            const container = document.getElementById('diceContainer');
+            container.innerHTML = '';
+            
+            // Roll two D100s: one for thousands/hundreds (0-99 * 100), one for tens/ones (1-100)
+            const highRoll = rollSingleDie(100) - 1; // 0-99
+            const lowRoll = rollSingleDie(100);       // 1-100
+            
+            let total = highRoll * 100 + lowRoll;
+            if (total === 0) total = 10000; // 00 + 00 = 10000
+            
+            // Create visual for both dice
+            const dice1Wrapper = document.createElement('div');
+            dice1Wrapper.className = 'dice-result';
+            const dice1 = document.createElement('div');
+            dice1.className = 'dice-3d dice-d100 rolling';
+            const label1 = document.createElement('div');
+            label1.className = 'dice-label';
+            label1.textContent = '×100';
+            dice1Wrapper.appendChild(dice1);
+            dice1Wrapper.appendChild(label1);
+            
+            const plusSign = document.createElement('div');
+            plusSign.style.cssText = 'font-size: 2em; color: #f0d090; display: flex; align-items: center;';
+            plusSign.textContent = '+';
+            
+            const dice2Wrapper = document.createElement('div');
+            dice2Wrapper.className = 'dice-result';
+            const dice2 = document.createElement('div');
+            dice2.className = 'dice-3d dice-d100 rolling';
+            dice2.style.animationDelay = '0.2s';
+            const label2 = document.createElement('div');
+            label2.className = 'dice-label';
+            label2.textContent = '×1';
+            dice2Wrapper.appendChild(dice2);
+            dice2Wrapper.appendChild(label2);
+            
+            const equalsSign = document.createElement('div');
+            equalsSign.style.cssText = 'font-size: 2em; color: #f0d090; display: flex; align-items: center;';
+            equalsSign.textContent = '=';
+            
+            const resultDice = document.createElement('div');
+            resultDice.className = 'dice-result';
+            const finalDice = document.createElement('div');
+            finalDice.className = 'dice-3d dice-d10000 rolling';
+            finalDice.style.animationDelay = '0.4s';
+            const labelFinal = document.createElement('div');
+            labelFinal.className = 'dice-label';
+            labelFinal.textContent = 'D10000';
+            resultDice.appendChild(finalDice);
+            resultDice.appendChild(labelFinal);
+            
+            container.appendChild(dice1Wrapper);
+            container.appendChild(plusSign);
+            container.appendChild(dice2Wrapper);
+            container.appendChild(equalsSign);
+            container.appendChild(resultDice);
+            
+            setTimeout(() => {
+                dice1.textContent = highRoll.toString().padStart(2, '0');
+                dice1.classList.remove('rolling');
+            }, 800);
+            
+            setTimeout(() => {
+                dice2.textContent = lowRoll.toString().padStart(2, '0');
+                dice2.classList.remove('rolling');
+            }, 1000);
+            
+            setTimeout(() => {
+                finalDice.textContent = total;
+                finalDice.classList.remove('rolling');
+                
+                document.getElementById('totalResult').textContent = total;
+                document.getElementById('resultBreakdown').innerHTML = 
+                    `<span class="rolls">[${highRoll.toString().padStart(2, '0')} × 100]</span> + <span class="rolls">[${lowRoll.toString().padStart(2, '0')}]</span> = ${total}`;
+                
+                addToHistory('D10000', 1, [total], 0, total);
+            }, 1200);
+        }
+        
+        // Add to history
+        function addToHistory(diceType, count, rolls, modifier, total) {
+            const historyItem = {
+                diceType,
+                count,
+                rolls,
+                modifier,
+                total,
+                timestamp: new Date().toLocaleTimeString('fr-FR')
+            };
+            
+            rollHistory.unshift(historyItem);
+            if (rollHistory.length > 20) rollHistory.pop();
+            
+            updateHistoryDisplay();
+        }
+        
+        // Update history display
+        function updateHistoryDisplay() {
+            const historyList = document.getElementById('historyList');
+            
+            if (rollHistory.length === 0) {
+                historyList.innerHTML = '<p style="color: #666; font-style: italic;">Aucun lancer effectué</p>';
+                return;
+            }
+            
+            historyList.innerHTML = rollHistory.map(item => `
+                <div class="history-item">
+                    <span class="dice-type">${item.count}${item.diceType}</span>
+                    ${item.modifier !== 0 ? `<span style="color: #55efc4;">${item.modifier >= 0 ? '+' : ''}${item.modifier}</span>` : ''}
+                    → <span class="result">${item.total}</span>
+                    <span style="color: #666; font-size: 0.8em;">(${item.timestamp})</span>
+                </div>
+            `).join('');
+        }
+        
+        // Clear history
+        function clearHistory() {
+            rollHistory = [];
+            updateHistoryDisplay();
+            document.getElementById('totalResult').textContent = '—';
+            document.getElementById('resultBreakdown').innerHTML = '';
+            document.getElementById('diceContainer').innerHTML = '<p style="color: #666; font-style: italic;">Sélectionnez un dé et cliquez sur "Lancer !"</p>';
+        }
+        
+        // Keyboard shortcut
+        document.addEventListener('keydown', (e) => {
+            if (e.code === 'Space' && e.target.tagName !== 'INPUT') {
+                e.preventDefault();
+                rollDice();
+            }
+        });
+        
+        // Initialize
+        createParticles();
+    </script>
+</body>
+</html>
