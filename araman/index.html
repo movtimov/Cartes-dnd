@@ -1,33 +1,42 @@
 <!doctype html><html lang="fr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Aramán en chiffres : stats Critical Role C4</title>
-<link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@700;900&family=Alegreya+Sans:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:#eef0f5;--card:#fff;--ink:#1e1b33;--mute:#62607a;--line:#d5d6e2;--acc:#7a2e6e;--gold:#b07d18}
-@media(prefers-color-scheme:dark){:root{--bg:#151326;--card:#201d37;--ink:#eceaf6;--mute:#a5a2c0;--line:#37335a;--acc:#e08fd0;--gold:#e8bb55}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 'Alegreya Sans',system-ui,sans-serif}
-main,header,footer{max-width:1000px;margin:auto;padding:16px}
-h1,h2,h3{font-family:Alegreya,serif;line-height:1.15;margin:.4em 0}h1{font-size:clamp(1.8rem,6vw,3rem);font-weight:900}
-header{display:flex;flex-wrap:wrap;gap:10px;align-items:center}header h1{flex:1 1 100%}
-select,button{font:inherit;padding:8px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
-a{color:var(--acc)}.sum{display:flex;flex-wrap:wrap;gap:8px 32px;border-block:2px solid var(--ink);padding:12px 0}
-.sum b{font:900 1.9rem Alegreya,serif;display:block}
-.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
-.board{background:var(--card);border-radius:10px;padding:10px 14px}.board h3{font-size:1.1rem}
-.r{display:flex;align-items:center;gap:8px;padding:4px 0;text-decoration:none;color:inherit}.r span{flex:1}.r:first-of-type b{color:var(--gold);font-size:1.3rem}
-.av{width:30px;height:30px;border-radius:50%;background:var(--acc);color:var(--card);display:inline-grid;place-items:center;font-weight:700;overflow:hidden;flex:none}
-.av img{width:100%;height:100%;object-fit:cover}.big .av{width:72px;height:72px;font-size:2rem}.big{display:flex;gap:14px;align-items:center}
-.wrap{overflow-x:auto;background:var(--card);border-radius:10px}table{border-collapse:collapse;width:100%}
-th,td{padding:7px 9px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
-th:first-child,td:first-child{text-align:left;position:sticky;left:0;background:var(--card)}th{cursor:pointer}
-small,footer{color:var(--mute)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;background:linear-gradient(135deg,#1e1e2e 0%,#2d1b3d 100%) fixed #1e1e2e;color:#e0e0e0;min-height:100vh;padding:20px;line-height:1.5;color-scheme:dark}
+header,main,footer{max-width:1200px;margin:auto}
+header{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-bottom:30px}
+header h1,header .subtitle{flex:1 1 100%;text-align:center}
+h1{color:#f0d090;font-size:clamp(1.9rem,6vw,2.5em);text-shadow:2px 2px 4px rgba(0,0,0,.5)}
+.subtitle{color:#b0b0b0;font-style:italic}
+h2,h3{color:#f0d090}h2{margin:28px 0 12px}h3{font-size:1.15em;margin-bottom:6px}p{margin:10px 0}
+a{color:#f0d090}
+.back-link{margin-right:auto;padding:10px 20px;background:rgba(255,255,255,.1);border:2px solid #f0d090;border-radius:8px;text-decoration:none;font-weight:bold}
+select,button{font:inherit;padding:10px 16px;border-radius:8px;border:2px solid #f0d090;background:#2d2640;color:#f0d090;cursor:pointer;max-width:100%}
+.back-link:hover,button:hover{background:#4a3f4e}
+.sum{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-bottom:12px}
+.sum div{background:rgba(255,255,255,.05);border-radius:10px;padding:12px 18px;text-align:center;color:#b0b0b0;flex:1 1 140px}
+.sum b{display:block;font-size:1.7em;color:#f0d090}
+.grid{display:grid;gap:15px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.board{background:rgba(255,255,255,.05);border:2px solid rgba(240,208,144,.35);border-radius:15px;padding:16px;transition:.3s}
+.board:hover{border-color:#f0d090;box-shadow:0 4px 15px rgba(240,208,144,.3)}
+.r{display:flex;align-items:center;gap:8px;padding:5px 0;text-decoration:none;color:#e0e0e0}.r span{flex:1}.r:first-of-type b{color:#f0d090;font-size:1.25em}
+.av{width:30px;height:30px;border-radius:50%;background:#f0d090;color:#1e1e2e;display:inline-grid;place-items:center;font-weight:bold;overflow:hidden;flex:none}
+.av img{width:100%;height:100%;object-fit:cover}.big{display:flex;gap:14px;align-items:center}.big .av{width:72px;height:72px;font-size:2em}
+.wrap{overflow-x:auto;border:2px solid rgba(240,208,144,.35);border-radius:15px}
+table{border-collapse:collapse;width:100%}
+th,td{padding:8px 10px;text-align:right;white-space:nowrap;border-bottom:1px solid rgba(255,255,255,.1)}
+th{color:#f0d090;cursor:pointer}
+th:first-child,td:first-child{text-align:left;position:sticky;left:0;background:#2a2139}
+small{color:#b0b0b0}
+footer{margin-top:40px;padding:20px 0;text-align:center;color:#999;border-top:1px solid rgba(240,208,144,.2)}
 </style></head><body>
-<header><a href="../index.html">← Hub D&amp;D</a><h1 id="title"></h1><select id="ep" aria-label="Episode"></select><button id="lang"></button></header>
+<header><a href="../index.html" class="back-link" id="hub"></a><h1 id="title"></h1><p class="subtitle" id="sub"></p><select id="ep" aria-label="Episode"></select><button id="lang"></button></header>
 <main id="app"></main><footer id="foot"></footer>
 <script src="data.js"></script>
 <script>
-const L={fr:{title:"Aramán en chiffres",all:"Toute la campagne",ep:"Épisode",rolls:"Jets de d20",talk:"Temps de parole (estimé)",dm:"Parole du MJ (estimé)",dmg:"Dégâts infligés",taken:"Dégâts subis",n20:"20 naturels",n1:"1 naturels",nat:"Moy. dé naturel",tot:"Moy. total",heal:"Soins",kill:"Victimes",hdy:"HDYWTDT",max:"Plus gros coup",who:"Personnage",tab:"Tous les personnages",skill:"Par type de jet",byep:"Par épisode",back:"Retour au classement",min:"Moyennes classées à partir de {n} jets. Le petit chiffre indique le nombre de jets connus.",bias:"Le dé naturel n’est pas toujours annoncé (les 20 et les 1 le sont plus souvent) : la moyenne naturelle est indicative.",bad:"Dégâts et 20/1 naturels couvrent tous les épisodes. Détail des jets, moyennes, soins et victimes indisponibles pour les épisodes : ",src:"Données : <a href='https://www.omenarchive.com'>The Omen Archive</a>, projet de fans, merci à eux. Site de fan non affilié à Critical Role."},
-en:{title:"Aramán by the numbers",all:"Whole campaign",ep:"Episode",rolls:"d20 rolls",talk:"Talk time (estimate)",dm:"GM talk (estimate)",dmg:"Damage dealt",taken:"Damage taken",n20:"Natural 20s",n1:"Natural 1s",nat:"Avg natural die",tot:"Avg total",heal:"Healing",kill:"Kills",hdy:"HDYWTDT",max:"Biggest hit",who:"Character",tab:"All characters",skill:"By roll type",byep:"By episode",back:"Back to rankings",min:"Averages ranked from {n} rolls. The small figure is the number of known rolls.",bias:"The natural die isn’t always announced (20s and 1s more often are), so the natural average is only indicative.",bad:"Damage and natural 20s/1s cover every episode. Roll details, averages, healing and kills are unavailable for episodes: ",src:"Data: <a href='https://www.omenarchive.com'>The Omen Archive</a>, a fan project, with thanks. Unofficial fan site, not affiliated with Critical Role."}};
+const L={fr:{title:"Aramán en chiffres",sub:"Critical Role, campagne 4",hub:"← Retour au hub",all:"Toute la campagne",ep:"Épisode",rolls:"Jets de d20",talk:"Temps de parole (estimé)",dm:"Parole du MJ (estimé)",dmg:"Dégâts infligés",taken:"Dégâts subis",n20:"20 naturels",n1:"1 naturels",nat:"Moy. dé naturel",tot:"Moy. total",heal:"Soins",kill:"Victimes",hdy:"HDYWTDT",max:"Plus gros coup",who:"Personnage",tab:"Tous les personnages",skill:"Par type de jet",byep:"Par épisode",back:"Retour au classement",min:"Moyennes classées à partir de {n} jets. Le petit chiffre indique le nombre de jets connus.",bias:"Le dé naturel n’est pas toujours annoncé (les 20 et les 1 le sont plus souvent) : la moyenne naturelle est indicative.",bad:"Dégâts et 20/1 naturels couvrent tous les épisodes. Détail des jets, moyennes, soins et victimes indisponibles pour les épisodes : ",src:"Données : <a href='https://www.omenarchive.com'>The Omen Archive</a>, projet de fans, merci à eux. Site de fan non affilié à Critical Role."},
+en:{title:"Aramán by the numbers",sub:"Critical Role, Campaign 4",hub:"← Back to the hub",all:"Whole campaign",ep:"Episode",rolls:"d20 rolls",talk:"Talk time (estimate)",dm:"GM talk (estimate)",dmg:"Damage dealt",taken:"Damage taken",n20:"Natural 20s",n1:"Natural 1s",nat:"Avg natural die",tot:"Avg total",heal:"Healing",kill:"Kills",hdy:"HDYWTDT",max:"Biggest hit",who:"Character",tab:"All characters",skill:"By roll type",byep:"By episode",back:"Back to rankings",min:"Averages ranked from {n} rolls. The small figure is the number of known rolls.",bias:"The natural die isn’t always announced (20s and 1s more often are), so the natural average is only indicative.",bad:"Damage and natural 20s/1s cover every episode. Roll details, averages, healing and kills are unavailable for episodes: ",src:"Data: <a href='https://www.omenarchive.com'>The Omen Archive</a>, a fan project, with thanks. Unofficial fan site, not affiliated with Critical Role."}};
 const T={1:"The Fall of Thjazi Fang",2:"Broken Wing",3:"The Snipping of Shears",4:"Stone-Faced",5:"Branching Paths",7:"On the Scent",10:"Blood for Blood",15:"Flight to Castle Torch",16:"Visions of Shadow & Stone",17:"The Place of Wings",18:"Vindicta & Vale",19:"Hand & Wheel",20:"The Vanishing",21:"King of Cards",22:"The Point of No Return",23:"Buried Truths",24:"Good Tidings",25:"Targeted",32:"Road of Dreams"};
 let lang='fr',sort='dmg',t;
 const $=s=>document.querySelector(s),R=DATA.rows,eps=[...new Set(R.map(r=>r.e))].sort((a,b)=>a-b);
@@ -43,7 +52,7 @@ const link=c=>'#'+encodeURIComponent(c);
 const K=['talk','n','nat','tot','n20','n1','dmg','taken','max','heal','kill','hdy'],lab=k=>t[k=='n'?'rolls':k];
 function table(first,list,sortable){return`<div class="wrap"><table><tr><th>${first}</th>${K.map(k=>`<th ${sortable?`data-k="${k}" tabindex="0"`:''}>${lab(k)}${sortable&&k==sort?' ▾':''}</th>`).join('')}</tr>${list.map(([name,o])=>`<tr><td>${name}</td>${K.map(k=>`<td>${fmt(o,k)}</td>`).join('')}</tr>`).join('')}</table></div>`}
 function draw(){t=L[lang];const e=+$('#ep').value,rows=e?R.filter(r=>r.e==e):R,who=decodeURIComponent(location.hash.slice(1));
-document.documentElement.lang=lang;$('#title').textContent=t.title;$('#lang').textContent=lang=='fr'?'English':'Français';
+document.documentElement.lang=lang;$('#title').textContent='📊 '+t.title;$('#sub').textContent=t.sub;$('#hub').textContent=t.hub;$('#lang').textContent=lang=='fr'?'English':'Français';
 $('#ep').innerHTML=`<option value="0">${t.all}</option>`+eps.map(n=>`<option value="${n}">${t.ep} ${n}${T[n]?': '+T[n]:''}</option>`).join('');$('#ep').value=e;
 $('#foot').innerHTML=`<p>${t.bias}</p>${DATA.bad.length?`<p>${t.bad}${DATA.bad.map(b=>b[0]).join(', ')}.</p>`:''}<p>${t.src}</p>`;
 if(R.some(r=>r.c==who)){const mine=R.filter(r=>r.c==who),sel=rows.filter(r=>r.c==who),o=agg(sel);
