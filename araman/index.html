@@ -1,72 +1,110 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Aramán en chiffres : stats Critical Role C4</title>
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aramán en chiffres</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-body{font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;background:linear-gradient(135deg,#1e1e2e 0%,#2d1b3d 100%) fixed #1e1e2e;color:#e0e0e0;min-height:100vh;padding:20px;line-height:1.5;color-scheme:dark}
-header,main,footer{max-width:1200px;margin:auto}
-header{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-bottom:30px}
-header h1,header .subtitle{flex:1 1 100%;text-align:center}
-h1{color:#f0d090;font-size:clamp(1.9rem,6vw,2.5em);text-shadow:2px 2px 4px rgba(0,0,0,.5)}
-.subtitle{color:#b0b0b0;font-style:italic}
-h2,h3{color:#f0d090}h2{margin:28px 0 12px}h3{font-size:1.15em;margin-bottom:6px}p{margin:10px 0}
-a{color:#f0d090}
-.back-link{margin-right:auto;padding:10px 20px;background:rgba(255,255,255,.1);border:2px solid #f0d090;border-radius:8px;text-decoration:none;font-weight:bold}
-select,button{font:inherit;padding:10px 16px;border-radius:8px;border:2px solid #f0d090;background:#2d2640;color:#f0d090;cursor:pointer;max-width:100%}
-.back-link:hover,button:hover{background:#4a3f4e}
-.sum{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-bottom:12px}
-.sum div{background:rgba(255,255,255,.05);border-radius:10px;padding:12px 18px;text-align:center;color:#b0b0b0;flex:1 1 140px}
-.sum b{display:block;font-size:1.7em;color:#f0d090}
-.grid{display:grid;gap:15px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
-.board{background:rgba(255,255,255,.05);border:2px solid rgba(240,208,144,.35);border-radius:15px;padding:16px;transition:.3s}
-.board:hover{border-color:#f0d090;box-shadow:0 4px 15px rgba(240,208,144,.3)}
-.r{display:flex;align-items:center;gap:8px;padding:5px 0;text-decoration:none;color:#e0e0e0}.r span{flex:1}.r:first-of-type b{color:#f0d090;font-size:1.25em}
-.av{width:30px;height:30px;border-radius:50%;background:#f0d090;color:#1e1e2e;display:inline-grid;place-items:center;font-weight:bold;overflow:hidden;flex:none}
-.av img{width:100%;height:100%;object-fit:cover}.big{display:flex;gap:14px;align-items:center}.big .av{width:72px;height:72px;font-size:2em}
-.wrap{overflow-x:auto;border:2px solid rgba(240,208,144,.35);border-radius:15px}
-table{border-collapse:collapse;width:100%}
-th,td{padding:8px 10px;text-align:right;white-space:nowrap;border-bottom:1px solid rgba(255,255,255,.1)}
-th{color:#f0d090;cursor:pointer}
-th:first-child,td:first-child{text-align:left;position:sticky;left:0;background:#2a2139}
-small{color:#b0b0b0}
-footer{margin-top:40px;padding:20px 0;text-align:center;color:#999;border-top:1px solid rgba(240,208,144,.2)}
+body{font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;background:linear-gradient(135deg,#1e1e2e,#2d1b3d) fixed #1e1e2e;color:#e0e0e0;min-height:100vh;line-height:1.5;color-scheme:dark}
+.w{max-width:1100px;margin:auto;padding:0 16px}header{padding-top:20px;text-align:center}
+h1{color:#f0d090;font-size:clamp(1.8rem,7vw,2.8rem);text-shadow:2px 2px 4px #0008}
+h2{color:#f0d090;font-size:1.15rem;margin-bottom:14px}a{color:#f0d090;text-decoration:none}
+.top{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.btn,select{font:inherit;color:#f0d090;background:#2d2640;border:1px solid #f0d09066;border-radius:10px;padding:8px 14px;cursor:pointer;max-width:100%}
+nav{position:sticky;top:0;z-index:5;background:#231c33f2;backdrop-filter:blur(8px);margin:14px 0;border-bottom:1px solid #f0d09033}
+nav .w{display:flex;gap:4px;overflow-x:auto;align-items:center;padding-block:8px}
+nav a{padding:8px 14px;border-radius:10px;white-space:nowrap;color:#cfc8dc}nav a.on{background:#f0d090;color:#1e1e2e;font-weight:700}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));margin-bottom:16px}
+.card{background:linear-gradient(160deg,#ffffff12,#ffffff06);border:1px solid #ffffff14;border-radius:18px;padding:18px;min-width:0;margin-bottom:16px}.grid .card{margin:0}
+.kpi{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));margin-bottom:16px}
+.kpi>*{background:#ffffff0c;border-radius:16px;padding:14px;border-top:3px solid var(--c,#f0d090);color:#b5adc6;font-size:.9rem}
+.kpi b{display:block;font-size:1.7rem;color:#fff;line-height:1.2}
+.bar{display:grid;grid-template-columns:minmax(80px,110px) 1fr auto;gap:10px;align-items:center;padding:5px 0;color:#e0e0e0}
+.bar i{display:block;height:12px;border-radius:6px;background:#ffffff10}.bar u{display:block;height:100%;border-radius:6px;background:var(--c);animation:g .7s ease-out}
+@keyframes g{from{width:0}}@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+.bar b{min-width:56px;text-align:right}.bar small,td small,p small,h2 small{color:#9d95b0;font-weight:400}
+.cols{display:flex;align-items:flex-end;gap:2px;height:150px}.cols>div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center;font-size:.65rem;color:#9d95b0;min-width:0}
+.cols u{display:block;background:var(--c,#f0d090);border-radius:4px 4px 0 0;min-height:1px}
+.g{text-align:center;color:#b5adc6}.ring{width:120px;height:120px;border-radius:50%;margin:auto;display:grid;place-items:center;background:conic-gradient(var(--c) calc(var(--v)*1%),#ffffff12 0)}
+.ring b{width:90px;height:90px;border-radius:50%;background:#2a2139;display:grid;place-items:center;font-size:1.4rem;color:#fff}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.92rem}th,td{padding:8px;text-align:center;white-space:nowrap;border-bottom:1px solid #ffffff12}
+th{color:#f0d090}td:first-child,th:first-child{text-align:left;position:sticky;left:0;background:#2a2139}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}.chips .on{background:#f0d090;color:#1e1e2e}
+.pf{width:40px;height:40px;border-radius:10px;object-fit:cover;vertical-align:middle;margin-right:8px}
+footer{text-align:center;color:#9d95b0;padding:24px 0;font-size:.9rem}
 </style></head><body>
-<header><a href="../index.html" class="back-link" id="hub"></a><h1 id="title"></h1><p class="subtitle" id="sub"></p><select id="ep" aria-label="Episode"></select><button id="lang"></button></header>
-<main id="app"></main><footer id="foot"></footer>
+<header class="w"><div class="top"><a href="../index.html" class="btn" id="hub"></a><button class="btn" id="lang"></button></div><h1 id="title"></h1><p id="sub"></p></header>
+<nav><div class="w" id="nav"></div></nav><main class="w" id="app"></main><footer class="w" id="foot"></footer>
 <script src="data.js"></script>
 <script>
-const L={fr:{title:"Aramán en chiffres",sub:"Critical Role, campagne 4",hub:"← Retour au hub",all:"Toute la campagne",ep:"Épisode",rolls:"Jets de d20",talk:"Temps de parole (estimé)",dm:"Parole du MJ (estimé)",dmg:"Dégâts infligés",taken:"Dégâts subis",n20:"20 naturels",n1:"1 naturels",nat:"Moy. dé naturel",tot:"Moy. total",heal:"Soins",kill:"Victimes",hdy:"HDYWTDT",max:"Plus gros coup",who:"Personnage",tab:"Tous les personnages",skill:"Par type de jet",byep:"Par épisode",back:"Retour au classement",min:"Moyennes classées à partir de {n} jets. Le petit chiffre indique le nombre de jets connus.",bias:"Le dé naturel n’est pas toujours annoncé (les 20 et les 1 le sont plus souvent) : la moyenne naturelle est indicative.",bad:"Dégâts et 20/1 naturels couvrent tous les épisodes. Détail des jets, moyennes, soins et victimes indisponibles pour les épisodes : ",src:"Données : <a href='https://www.omenarchive.com'>The Omen Archive</a>, projet de fans, merci à eux. Site de fan non affilié à Critical Role."},
-en:{title:"Aramán by the numbers",sub:"Critical Role, Campaign 4",hub:"← Back to the hub",all:"Whole campaign",ep:"Episode",rolls:"d20 rolls",talk:"Talk time (estimate)",dm:"GM talk (estimate)",dmg:"Damage dealt",taken:"Damage taken",n20:"Natural 20s",n1:"Natural 1s",nat:"Avg natural die",tot:"Avg total",heal:"Healing",kill:"Kills",hdy:"HDYWTDT",max:"Biggest hit",who:"Character",tab:"All characters",skill:"By roll type",byep:"By episode",back:"Back to rankings",min:"Averages ranked from {n} rolls. The small figure is the number of known rolls.",bias:"The natural die isn’t always announced (20s and 1s more often are), so the natural average is only indicative.",bad:"Damage and natural 20s/1s cover every episode. Roll details, averages, healing and kills are unavailable for episodes: ",src:"Data: <a href='https://www.omenarchive.com'>The Omen Archive</a>, a fan project, with thanks. Unofficial fan site, not affiliated with Critical Role."}};
-const T={1:"The Fall of Thjazi Fang",2:"Broken Wing",3:"The Snipping of Shears",4:"Stone-Faced",5:"Branching Paths",7:"On the Scent",10:"Blood for Blood",15:"Flight to Castle Torch",16:"Visions of Shadow & Stone",17:"The Place of Wings",18:"Vindicta & Vale",19:"Hand & Wheel",20:"The Vanishing",21:"King of Cards",22:"The Point of No Return",23:"Buried Truths",24:"Good Tidings",25:"Targeted",32:"Road of Dreams"};
-let lang='fr',sort='dmg',t;
-const $=s=>document.querySelector(s),R=DATA.rows,eps=[...new Set(R.map(r=>r.e))].sort((a,b)=>a-b);
-const esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
-function agg(rows){const o={n:0,tn:0,ts:0,rn:0,rs:0,n20:0,n1:0,dmg:0,max:0,heal:0,kill:0,hdy:0,taken:0,talk:0,sk:{}};
-for(const r of rows){for(const k of['talk','dmg','taken','n20','n1','heal','kill','hdy'])o[k]+=r[k];o.max=Math.max(o.max,r.max);
-for(const[s,v]of Object.entries(r.sk)){const x=o.sk[s]??=[0,0,0,0,0,0,0];v.forEach((n,i)=>x[i]+=n);['n','tn','ts','rn','rs'].forEach((k,i)=>o[k]+=v[i])}}
-if(rows.length&&rows.every(r=>DATA.bad.some(b=>b[0]==r.e)))for(const k of['n','max','heal','kill','hdy'])o[k]='-';
-o.tot=o.tn?o.ts/o.tn:null;o.nat=o.rn?o.rs/o.rn:null;return o}
-const fmt=(o,k)=>k=='nat'||k=='tot'?(o[k]==null?'-':`${o[k].toFixed(1)} <small>(${k=='nat'?o.rn:o.tn})</small>`):k=='talk'&&o[k]!==''?`${Math.floor(o[k]/3600)} h ${String(Math.floor(o[k]/60)%60).padStart(2,'0')}`:o[k];
-const av=c=>`<span class="av"><img src="img/${encodeURIComponent(c.toLowerCase())}.jpg" alt="" onerror="this.parentNode.textContent='${c[0].replace(/\W/,'?')}'">​</span>`;
-const link=c=>'#'+encodeURIComponent(c);
-const K=['talk','n','nat','tot','n20','n1','dmg','taken','max','heal','kill','hdy'],lab=k=>t[k=='n'?'rolls':k];
-function table(first,list,sortable){return`<div class="wrap"><table><tr><th>${first}</th>${K.map(k=>`<th ${sortable?`data-k="${k}" tabindex="0"`:''}>${lab(k)}${sortable&&k==sort?' ▾':''}</th>`).join('')}</tr>${list.map(([name,o])=>`<tr><td>${name}</td>${K.map(k=>`<td>${fmt(o,k)}</td>`).join('')}</tr>`).join('')}</table></div>`}
-function draw(){t=L[lang];const e=+$('#ep').value,rows=e?R.filter(r=>r.e==e):R,who=decodeURIComponent(location.hash.slice(1));
-document.documentElement.lang=lang;$('#title').textContent='📊 '+t.title;$('#sub').textContent=t.sub;$('#hub').textContent=t.hub;$('#lang').textContent=lang=='fr'?'English':'Français';
-$('#ep').innerHTML=`<option value="0">${t.all}</option>`+eps.map(n=>`<option value="${n}">${t.ep} ${n}${T[n]?': '+T[n]:''}</option>`).join('');$('#ep').value=e;
-$('#foot').innerHTML=`<p>${t.bias}</p>${DATA.bad.length?`<p>${t.bad}${DATA.bad.map(b=>b[0]).join(', ')}.</p>`:''}<p>${t.src}</p>`;
-if(R.some(r=>r.c==who)){const mine=R.filter(r=>r.c==who),sel=rows.filter(r=>r.c==who),o=agg(sel);
-$('#app').innerHTML=`<p><a href="#">${t.back}</a></p><div class="big">${av(who)}<div><h2>${esc(who)}</h2><small>${esc(mine[0].p)}</small></div></div>
-<div class="sum">${K.map(k=>`<div><b>${fmt(o,k)}</b>${lab(k)}</div>`).join('')}</div>
-<h2>${t.skill}</h2>${table(t.skill,Object.entries(o.sk).sort((a,b)=>b[1][0]-a[1][0]).map(([s,v])=>[esc(s),agg([{talk:0,dmg:0,taken:0,n20:v[5],n1:v[6],max:0,heal:0,kill:0,hdy:0,sk:{[s]:v}}])]).map(([s,a])=>[s,Object.assign(a,{talk:'',dmg:'',taken:'',max:'',heal:'',kill:'',hdy:''})]))}
-<h2>${t.byep}</h2>${table(t.ep,mine.sort((a,b)=>a.e-b.e).map(r=>[r.e,agg([r])]))}`;return}
-const list=[...new Set(rows.map(r=>r.c))].map(c=>[c,agg(rows.filter(r=>r.c==c))]),min=e?3:15,all=agg(rows);
-const board=k=>{const q=list.filter(([,o])=>k=='nat'||k=='tot'?(k=='nat'?o.rn:o.tn)>=min:o[k]>0).sort((a,b)=>b[1][k]-a[1][k]).slice(0,5);
-return`<section class="board"><h3>${lab(k)}</h3>${q.map(([c,o])=>`<a class="r" href="${link(c)}">${av(c)}<span>${esc(c)}</span><b>${fmt(o,k)}</b></a>`).join('')||'-'}</section>`};
-$('#app').innerHTML=`<div class="sum"><div><b>${fmt({talk:Object.entries(DATA.dm).reduce((s,[k,v])=>s+(!e||+k==e?v:0),0)},'talk')}</b>${t.dm}</div>${['n','n20','n1','dmg','taken','heal','kill'].map(k=>`<div><b>${all[k]}</b>${lab(k)}</div>`).join('')}</div>
-<p><small>${t.min.replace('{n}',min)}</small></p><div class="grid">${['talk','dmg','taken','n20','n1','nat','tot','max','heal','kill','hdy','n'].map(board).join('')}</div>
-<h2>${t.tab}</h2>${table(t.who,list.sort((a,b)=>(b[1][sort]??-1)-(a[1][sort]??-1)).map(([c,o])=>[`<a class="r" href="${link(c)}">${av(c)}${esc(c)}</a>`,o]),true)}`;
-document.querySelectorAll('th[data-k]').forEach(h=>h.onclick=h.onkeydown=ev=>{if(ev.key&&ev.key!='Enter')return;sort=h.dataset.k;draw()})}
-$('#ep').innerHTML='<option value="0"></option>';
-$('#ep').onchange=draw;$('#lang').onclick=()=>{lang=lang=='fr'?'en':'fr';draw()};onhashchange=()=>{draw();scrollTo(0,0)};draw();
+const FR={m:'Matheux',m1:'20 et 1 naturels face à un dé équilibré',m2:'Balance des critiques',m3:'Total au d20 : moyenne, dispersion, comparaison',m4:'Forme par épisode',
+h1:['','Jets','20 obtenus / attendus','Probabilité','1 obtenus / attendus','Probabilité'],h2:['','Part de 20','20 / 1','Probabilité'],h3:['','Moyenne ± IC 95 %','Écart-type','Écart au groupe'],
+x1:'Probabilité d’obtenir un écart au moins aussi grand, dans le même sens, avec un dé équilibré. Sous 5 % (en doré), c’est notable. L’avantage et le désavantage ne sont pas pris en compte et faussent le résultat. Avec 13 personnages, un ou deux cas « notables » arrivent par pur hasard.',
+x2:'Parmi les seuls 20 et 1, un dé équilibré donne 50 % de chaque. Cette mesure ne dépend pas des jets non annoncés, mais l’avantage l’influence.',
+x3:'L’intervalle à 95 % indique la précision de la moyenne. L’écart au groupe compare chaque jet à la moyenne de tous sur la même compétence : il mélange bonus et chance.',
+x4:'Écart entre les totaux de l’épisode et la moyenne habituelle du personnage sur les mêmes compétences. Le bonus s’annule en grande partie : vert, soirée chanceuse ; rouge, soirée maudite. Il faut au moins 3 jets.',
+title:'Aramán en chiffres',sub:'Critical Role, campagne 4',hub:'← Retour au hub',lang:'English',all:'Toute la campagne',ep:'Épisode',v:'Vue d’ensemble',c:'Classements',s:'Compétences',p:'Personnages',h:'Comprendre',
+talk:'Temps de parole',dmg:'Dégâts infligés',taken:'Dégâts subis',n20:'20 naturels',n1:'1 naturels',tot:'Total moyen au d20',n:'Jets de d20',heal:'Soins',kill:'Victimes',max:'Plus gros coup',acc:'Attaques qui touchent',sav:'Sauvegardes réussies',luck:'Taux de 20 naturels',share:'Part des dégâts du groupe',
+per:'Par épisode joué',sum:'Cumul',best:'Meneurs',dist:'Valeurs du dé annoncées',dn:'Les 1 et les 20 sont annoncés plus souvent, d’où les deux pics.',time:'Dégâts infligés par épisode',skill:'Total moyen par compétence',few:'Le petit chiffre est le nombre de jets. Une case pâle repose sur moins de 3 jets.',eps:'épisodes',
+help:['Total moyen : le résultat annoncé, dé plus bonus. Exemple : 14 au dé et +7 en Discrétion donnent 21.','Les épisodes 26 à 31 n’ont que les dégâts, les 20 et 1 naturels et le temps de parole.','Le temps de parole est estimé à partir des sous-titres. Familiers et compagnons ne sont pas comptés.'],
+src:'Données : <a href="https://www.omenarchive.com">The Omen Archive</a>, merci à eux. Épisodes 1 à 32. Site de fan non affilié à Critical Role.'};
+const EN={m:'Math nerds',m1:'Natural 20s and 1s against a fair die',m2:'Crit balance',m3:'d20 total: mean, spread, comparison',m4:'Form by episode',
+h1:['','Rolls','20s seen / expected','Probability','1s seen / expected','Probability'],h2:['','Share of 20s','20 / 1','Probability'],h3:['','Mean ± 95% CI','Std deviation','Gap to group'],
+x1:'Probability of a gap at least this large, in the same direction, with a fair die. Under 5% (in gold) is notable. Advantage and disadvantage are not accounted for and skew it. With 13 characters, one or two notable cases happen by pure chance.',
+x2:'Among 20s and 1s only, a fair die gives 50% each. This does not depend on unannounced rolls, though advantage affects it.',
+x3:'The 95% interval shows how precise the mean is. The gap to group compares each roll with everyone’s mean for the same skill: it mixes bonus and luck.',
+x4:'Gap between the episode’s totals and the character’s usual average on the same skills. The bonus largely cancels out: green is a lucky night, red a cursed one. At least 3 rolls needed.',
+title:'Aramán by the numbers',sub:'Critical Role, Campaign 4',hub:'← Back to the hub',lang:'Français',all:'Whole campaign',ep:'Episode',v:'Overview',c:'Rankings',s:'Skills',p:'Characters',h:'How to read',
+talk:'Talk time',dmg:'Damage dealt',taken:'Damage taken',n20:'Natural 20s',n1:'Natural 1s',tot:'Average d20 total',n:'d20 rolls',heal:'Healing',kill:'Kills',max:'Biggest hit',acc:'Attacks that hit',sav:'Saves passed',luck:'Natural 20 rate',share:'Share of party damage',
+per:'Per episode played',sum:'Total',best:'Leaders',dist:'Announced die values',dn:'1s and 20s get announced more often, hence the two spikes.',time:'Damage dealt per episode',skill:'Average total by skill',few:'The small figure is the number of rolls. A faded cell rests on fewer than 3.',eps:'episodes',
+help:['Average total: the announced result, die plus bonus. For example, 14 on the die and +7 Stealth make 21.','Episodes 26 to 31 only have damage, natural 20s and 1s, and talk time.','Talk time is estimated from subtitles. Familiars and companions are not counted.'],
+src:'Data: <a href="https://www.omenarchive.com">The Omen Archive</a>, with thanks. Episodes 1 to 32. Unofficial fan site, not affiliated with Critical Role.'};
+let t=FR,metric='dmg',per=false;
+const $=q=>document.querySelector(q),R=DATA.rows,BAD=DATA.bad.map(b=>b[0]),EPS=[...new Set(R.map(r=>r.e))].sort((a,b)=>a-b),NAMES=[...new Set(R.map(r=>r.c))].sort();
+const col=c=>`hsl(${NAMES.indexOf(c)*360/NAMES.length} 65% 66%)`,sum=(a,f)=>a.reduce((s,x)=>s+(f(x)||0),0);
+function agg(rows){const good=rows.filter(r=>!BAD.includes(r.e)),o={ep:rows.length,gep:good.length,sk:{},dist:Array(20).fill(0)};
+for(const k of['talk','dmg','taken','n20','n1'])o[k]=sum(rows,r=>r[k]);
+for(const k of['heal','kill','hit','miss','ok','ko'])o[k]=sum(good,r=>r[k]);o.max=Math.max(0,...good.map(r=>r.max));
+let tn=0,ts=0,rn=0,rs=0,n=0;for(const r of good){r.dist?.forEach((v,i)=>o.dist[i]+=v);for(const[k,v]of Object.entries(r.sk)){const x=o.sk[k]??=[0,0];x[0]+=v[1];x[1]+=v[2];n+=v[0];tn+=v[1];ts+=v[2];rn+=v[3];rs+=v[4]}}
+const d=(a,b,m=1)=>b?m*a/b:null;Object.assign(o,{n,tn,rn,tot:d(ts,tn),nat:d(rs,rn),acc:d(o.hit,o.hit+o.miss,100),sav:d(o.ok,o.ok+o.ko,100),luck:d(sum(good,r=>r.n20),n,100)});return o}
+const RATE=['tot','acc','sav','luck','max'],GOOD=['n','heal','kill'];
+const val=(o,k)=>per&&!RATE.includes(k)?(x=>x?o[k]/x:null)(GOOD.includes(k)?o.gep:o.ep):(!o.gep&&[...GOOD,'max'].includes(k)?null:o[k]);
+const fmt=(v,k)=>v==null?'-':k=='talk'?`${Math.floor(v/3600)} h ${String(Math.floor(v/60)%60).padStart(2,'0')}`:['acc','sav','luck'].includes(k)?v.toFixed(0)+' %':Number.isInteger(v)?v:v.toFixed(1);
+const pic=c=>`<img class="pf" src="img/${c.toLowerCase()}.jpg" alt="" onerror="this.remove()">`;
+function bars(items,k){const max=Math.max(1,...items.map(i=>i.v||0));return items.sort((a,b)=>(b.v??-1)-(a.v??-1)).map(i=>`<${i.c?`a href="#p/${i.c}"`:'div'} class="bar" style="--c:${i.c?col(i.c):'#f0d090'}"><span>${i.c||i.l}</span><i><u style="width:${(i.v||0)/max*100}%"></u></i><b>${fmt(i.v,k)}${i.s?` <small>${i.s}</small>`:''}</b></${i.c?'a':'div'}>`).join('')}
+const cols=(v,l,c)=>{const m=Math.max(1,...v);return`<div class="cols" style="--c:${c||'#f0d090'}">${v.map((x,i)=>`<div title="${l[i]} : ${x}"><u style="height:${x/m*82}%"></u>${l[i]}</div>`).join('')}</div>`};
+const card=(h,b)=>`<section class="card"><h2>${h}</h2>${b}</section>`;
+// Onglet des matheux
+const tail=(k,n,p)=>{let q=Math.pow(1-p,n),low=0,at=0;for(let i=0;i<=k;i++){if(i<k)low+=q;else at=q;q*=(n-i)/(i+1)*p/(1-p)}return Math.min(1,k>=n*p?1-low:low+at)};
+function nerd(){const skills={};for(const r of R)for(const[k,v]of Object.entries(r.sk)){const x=skills[k]??=[0,0];x[0]+=v[1];x[1]+=v[2]}
+const S=NAMES.map(c=>{const mine=R.filter(r=>r.c==c&&!BAD.includes(r.e)),sk={};let n=0,n20=0,n1=0,tn=0,ts=0,sq=0,gd=0;
+for(const r of mine){n20+=r.n20;n1+=r.n1;for(const[k,v]of Object.entries(r.sk)){n+=v[0];tn+=v[1];ts+=v[2];sq+=v[7];gd+=v[2]-v[1]*skills[k][1]/(skills[k][0]||1);const x=sk[k]??=[0,0];x[0]+=v[1];x[1]+=v[2]}}
+const sd=tn>1?Math.sqrt(Math.max(0,sq-ts*ts/tn)/(tn-1)):0;
+const form=EPS.map(e=>{let d=0,m=0;for(const r of mine.filter(r=>r.e==e))for(const[k,v]of Object.entries(r.sk))if(sk[k][0]>2){d+=v[2]-v[1]*sk[k][1]/sk[k][0];m+=v[1]}return m>2?d/m:null});
+return{c,n,n20,n1,mean:ts/tn,sd,ci:1.96*sd/Math.sqrt(tn),gd:gd/tn,form}}).filter(x=>x.n);
+const pc=p=>{const v=p*100;return`<td style="${v<5?'color:#f0d090;font-weight:700':''}">${v<1?'<1':v.toFixed(0)} %</td>`},sg=v=>(v>0?'+':'')+v.toFixed(1);
+const table=(head,row,list)=>`<div class="scroll"><table><tr>${head.map(x=>`<th>${x}</th>`).join('')}</tr>${list.map(x=>`<tr><td><a href="#p/${x.c}">${x.c}</a></td>${row(x)}</tr>`).join('')}</table></div>`;
+const share=x=>x.n20/(x.n20+x.n1||1);
+return card(t.m1,table(t.h1,x=>`<td>${x.n}</td><td>${x.n20} <small>/ ${(x.n/20).toFixed(1)}</small></td>${pc(tail(x.n20,x.n,.05))}<td>${x.n1} <small>/ ${(x.n/20).toFixed(1)}</small></td>${pc(tail(x.n1,x.n,.05))}`,[...S].sort((a,b)=>b.n20/b.n-a.n20/a.n))+`<p><small>${t.x1}</small></p>`)
++card(t.m2,table(t.h2,x=>`<td>${(100*share(x)).toFixed(0)} %</td><td>${x.n20} / ${x.n1}</td>${pc(tail(Math.max(x.n20,x.n1),x.n20+x.n1,.5))}`,[...S].sort((a,b)=>share(b)-share(a)))+`<p><small>${t.x2}</small></p>`)
++card(t.m3,table(t.h3,x=>`<td>${x.mean.toFixed(1)} <small>± ${x.ci.toFixed(1)}</small></td><td>${x.sd.toFixed(1)}</td><td>${sg(x.gd)}</td>`,[...S].sort((a,b)=>b.gd-a.gd))+`<p><small>${t.x3}</small></p>`)
++card(t.m4,`<div class="scroll"><table><tr><th></th>${EPS.filter(e=>!BAD.includes(e)).map(e=>`<th>${e}</th>`).join('')}</tr>${S.map(x=>`<tr><td>${x.c}</td>${EPS.map((e,i)=>{if(BAD.includes(e))return'';const v=x.form[i];return v==null?'<td></td>':`<td title="${sg(v)}" style="background:${v>0?'rgba(110,210,140,':'rgba(235,100,110,'}${Math.min(.85,Math.abs(v)/6)})">${sg(v)}</td>`}).join('')}</tr>`).join('')}</table></div><p><small>${t.x4}</small></p>`)}
+function draw(){const e=+$('#ep')?.value||0,[tab,name]=(location.hash.slice(1)||'v').split('/'),rows=e?R.filter(r=>r.e==e):R;
+const L=[...new Set(rows.map(r=>r.c))].map(c=>({c,o:agg(rows.filter(r=>r.c==c))})),A=agg(rows),list=k=>L.map(x=>({c:x.c,v:val(x.o,k),s:k=='tot'?`(${x.o.tn})`:''}));
+document.documentElement.lang=t==FR?'fr':'en';for(const k of['title','sub','hub','lang'])$('#'+k).textContent=t[k];
+$('#nav').innerHTML=['v','c','s','p','m','h'].map(k=>`<a href="#${k}" class="${tab==k?'on':''}">${t[k]}</a>`).join('')+`<select id="ep" aria-label="${t.ep}"><option value="0">${t.all}</option>${EPS.map(n=>`<option value="${n}" ${n==e?'selected':''}>${t.ep} ${n}</option>`).join('')}</select>`;
+$('#ep').value=e;$('#ep').onchange=draw;$('#foot').innerHTML=t.src;let h='';
+if(tab=='v'){const lead=['dmg','taken','n20','n1','talk','heal'].map(k=>{const b=list(k).sort((a,b)=>b.v-a.v)[0];return b?.v?`<a href="#p/${b.c}" style="--c:${col(b.c)}">${t[k]}<b>${b.c}</b>${fmt(b.v,k)}</a>`:''}).join('');
+h=`<div class="kpi">${['dmg','taken','n20','n1','n','talk'].map(k=>`<div>${t[k]}<b>${fmt(val({...A,ep:1,gep:A.gep?1:0},k),k)}</b></div>`).join('')}</div>${card(t.best,`<div class="kpi">${lead}</div>`)}
+<div class="grid">${card(t.dmg,bars(list('dmg'),'dmg'))}${card(t.taken,bars(list('taken'),'taken'))}${e?'':card(t.time,cols(EPS.map(n=>sum(R.filter(r=>r.e==n),r=>r.dmg)),EPS))}</div>`}
+if(tab=='c'){const keys=['dmg','taken','max','acc','kill','heal','n20','luck','n1','sav','tot','n','talk'];
+h=card(t[metric],`<div class="chips">${keys.map(k=>`<button class="btn ${k==metric?'on':''}" data-m="${k}">${t[k]}</button>`).join('')}</div>${RATE.includes(metric)?'':`<div class="chips">${[false,true].map(p=>`<button class="btn ${p==per?'on':''}" data-per="${+p}">${p?t.per:t.sum}</button>`).join('')}</div>`}${bars(list(metric),metric)}`)}
+if(tab=='s'){const sk=Object.entries(A.sk).filter(([k,v])=>v[0]&&!['D20','Unknown','Attack'].includes(k)).sort((a,b)=>b[1][0]-a[1][0]).slice(0,12).map(x=>x[0]);
+h=card(t.skill,`<div class="scroll"><table><tr><th></th>${sk.map(k=>`<th>${k}</th>`).join('')}</tr>${L.sort((a,b)=>a.c.localeCompare(b.c)).map(({c,o})=>`<tr><td><a href="#p/${c}">${c}</a></td>${sk.map(k=>{const[n,s]=o.sk[k]||[0,0];return n?`<td style="background:rgba(240,208,144,${n<3?.05:Math.max(.05,(s/n-8)/28)})">${(s/n).toFixed(1)} <small>${n}</small></td>`:'<td></td>'}).join('')}</tr>`).join('')}</table></div><p><small>${t.few}</small></p>`)}
+if(tab=='p'){const c=NAMES.includes(name)?name:NAMES[0],mine=R.filter(r=>r.c==c),o=agg(rows.filter(r=>r.c==c)),ring=(k,v)=>`<div class="card g"><div class="ring" style="--c:${col(c)};--v:${v||0}"><b>${fmt(v,'acc')}</b></div>${t[k]}</div>`;
+h=`<div class="chips">${NAMES.map(n=>`<a class="btn ${n==c?'on':''}" href="#p/${n}">${n}</a>`).join('')}</div><h2>${pic(c)}${c} <small>${mine[0].p}, ${mine.length} ${t.eps}</small></h2>
+<div class="kpi" style="--c:${col(c)}">${['dmg','taken','max','kill','heal','n20','n1','tot','talk'].map(k=>`<div>${t[k]}<b>${fmt(o.ep?val({...o,ep:1,gep:o.gep?1:0},k):null,k)}</b>${k=='tot'?o.tn+' '+t.n:''}</div>`).join('')}</div>
+<div class="grid">${ring('acc',o.acc)}${ring('sav',o.sav)}${ring('share',A.dmg?100*o.dmg/A.dmg:null)}</div>
+<div class="grid">${card(t.skill,bars(Object.entries(o.sk).filter(([k,v])=>v[0]>1&&k!='Unknown').map(([l,[n,s]])=>({l,v:s/n,s:`(${n})`})),'tot'))}<div>${card(t.time,cols(mine.map(r=>r.dmg),mine.map(r=>r.e),col(c)))}</div></div>`}
+if(tab=='m')h=nerd();
+if(tab=='h')h=card(t.h,t.help.map(p=>`<p>${p}</p><br>`).join(''));
+$('#app').innerHTML=h;document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{metric=b.dataset.m;draw()});document.querySelectorAll('[data-per]').forEach(b=>b.onclick=()=>{per=b.dataset.per=='1';draw()})}
+$('#lang').onclick=()=>{t=t==FR?EN:FR;draw()};onhashchange=()=>{draw();scrollTo(0,0)};draw();
 </script></body></html>

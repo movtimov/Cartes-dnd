@@ -31,14 +31,21 @@ for r in pcs.to_dict("records"):
         warn.append(f"E{ep} {c}: dé brut impossible {raw}"); raw = None
     if tot is not None or raw is not None:
         t = r["Type of Roll"] if isinstance(r["Type of Roll"], str) else "Attack"
-        s = a["sk"].setdefault(t, [0, 0, 0, 0, 0, 0, 0])  # jets, nTot, sTot, nBrut, sBrut, n20, n1
+        s = a["sk"].setdefault(t, [0, 0, 0, 0, 0, 0, 0, 0])  # jets, nTot, sTot, nBrut, sBrut, n20, n1
         s[0] += 1
-        if tot is not None: s[1] += 1; s[2] += tot
+        if tot is not None: s[1] += 1; s[2] += tot; s[7] += tot * tot
         if raw is not None: s[3] += 1; s[4] += raw; s[5] += raw == 20; s[6] += raw == 1
     v, kind = num(r["Damage/Healing"]), str(r["Type of Damage"])
     if v is not None:
         if kind == "Heal": a["heal"] += v
         elif kind != "Temp HP": a["dmg"] += v; a["max"] = max(a["max"], v)
+    # distribution du dé naturel, réussite des sauvegardes, précision des attaques
+    if raw is not None: a.setdefault("dist", [0]*20)[int(raw)-1] += 1
+    res, typ = str(r["Success/Fail"]), str(r["Type of Roll"])
+    if "Save" in typ and res in ("Success", "Fail"): a["ok" if res == "Success" else "ko"] = a.get("ok" if res == "Success" else "ko", 0) + 1
+    if tot is not None or raw is not None:
+        if str(r["Damage/Healing"]).strip() == "Miss": a["miss"] = a.get("miss", 0) + 1
+        elif v is not None and kind not in ("Heal", "Temp HP"): a["hit"] = a.get("hit", 0) + 1
     k = str(r["KO/Kill/HDYWTDT"])
     a["kill"] += "Kill" in k; a["hdy"] += "HDYWTDT" in k
 
@@ -97,5 +104,6 @@ check = sum(a["dmg"] for a in rows.values() if 5 <= a["e"] <= 25 and a["c"] != "
 print("Recoupement dégâts ép. 5-25 :", check, "(publié : 1608)")
 print("Épisodes exclus (copie, original) :", bad)
 print("\n".join(warn))
-data = dict(rows=list(rows.values()), bad=bad, check=check, dm=dm)
+# Familiers et compagnons retirés : seuls les 13 personnages principaux
+data = dict(rows=[a for a in rows.values() if a["c"] in MAIN.values()], bad=bad, check=check, dm=dm)
 open("data.js", "w").write("window.DATA=" + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + ";")
