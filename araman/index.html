@@ -1,0 +1,63 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aramán en chiffres : stats Critical Role C4</title>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@700;900&family=Alegreya+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:#eef0f5;--card:#fff;--ink:#1e1b33;--mute:#62607a;--line:#d5d6e2;--acc:#7a2e6e;--gold:#b07d18}
+@media(prefers-color-scheme:dark){:root{--bg:#151326;--card:#201d37;--ink:#eceaf6;--mute:#a5a2c0;--line:#37335a;--acc:#e08fd0;--gold:#e8bb55}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 'Alegreya Sans',system-ui,sans-serif}
+main,header,footer{max-width:1000px;margin:auto;padding:16px}
+h1,h2,h3{font-family:Alegreya,serif;line-height:1.15;margin:.4em 0}h1{font-size:clamp(1.8rem,6vw,3rem);font-weight:900}
+header{display:flex;flex-wrap:wrap;gap:10px;align-items:center}header h1{flex:1 1 100%}
+select,button{font:inherit;padding:8px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+a{color:var(--acc)}.sum{display:flex;flex-wrap:wrap;gap:8px 32px;border-block:2px solid var(--ink);padding:12px 0}
+.sum b{font:900 1.9rem Alegreya,serif;display:block}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.board{background:var(--card);border-radius:10px;padding:10px 14px}.board h3{font-size:1.1rem}
+.r{display:flex;align-items:center;gap:8px;padding:4px 0;text-decoration:none;color:inherit}.r span{flex:1}.r:first-of-type b{color:var(--gold);font-size:1.3rem}
+.av{width:30px;height:30px;border-radius:50%;background:var(--acc);color:var(--card);display:inline-grid;place-items:center;font-weight:700;overflow:hidden;flex:none}
+.av img{width:100%;height:100%;object-fit:cover}.big .av{width:72px;height:72px;font-size:2rem}.big{display:flex;gap:14px;align-items:center}
+.wrap{overflow-x:auto;background:var(--card);border-radius:10px}table{border-collapse:collapse;width:100%}
+th,td{padding:7px 9px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th:first-child,td:first-child{text-align:left;position:sticky;left:0;background:var(--card)}th{cursor:pointer}
+small,footer{color:var(--mute)}
+</style></head><body>
+<header><a href="../index.html">← Hub D&amp;D</a><h1 id="title"></h1><select id="ep" aria-label="Episode"></select><button id="lang"></button></header>
+<main id="app"></main><footer id="foot"></footer>
+<script src="data.js"></script>
+<script>
+const L={fr:{title:"Aramán en chiffres",all:"Toute la campagne",ep:"Épisode",rolls:"Jets de d20",talk:"Temps de parole (estimé)",dm:"Parole du MJ (estimé)",dmg:"Dégâts infligés",taken:"Dégâts subis",n20:"20 naturels",n1:"1 naturels",nat:"Moy. dé naturel",tot:"Moy. total",heal:"Soins",kill:"Victimes",hdy:"HDYWTDT",max:"Plus gros coup",who:"Personnage",tab:"Tous les personnages",skill:"Par type de jet",byep:"Par épisode",back:"Retour au classement",min:"Moyennes classées à partir de {n} jets. Le petit chiffre indique le nombre de jets connus.",bias:"Le dé naturel n’est pas toujours annoncé (les 20 et les 1 le sont plus souvent) : la moyenne naturelle est indicative.",bad:"Dégâts et 20/1 naturels couvrent tous les épisodes. Détail des jets, moyennes, soins et victimes indisponibles pour les épisodes : ",src:"Données : <a href='https://www.omenarchive.com'>The Omen Archive</a>, projet de fans, merci à eux. Site de fan non affilié à Critical Role."},
+en:{title:"Aramán by the numbers",all:"Whole campaign",ep:"Episode",rolls:"d20 rolls",talk:"Talk time (estimate)",dm:"GM talk (estimate)",dmg:"Damage dealt",taken:"Damage taken",n20:"Natural 20s",n1:"Natural 1s",nat:"Avg natural die",tot:"Avg total",heal:"Healing",kill:"Kills",hdy:"HDYWTDT",max:"Biggest hit",who:"Character",tab:"All characters",skill:"By roll type",byep:"By episode",back:"Back to rankings",min:"Averages ranked from {n} rolls. The small figure is the number of known rolls.",bias:"The natural die isn’t always announced (20s and 1s more often are), so the natural average is only indicative.",bad:"Damage and natural 20s/1s cover every episode. Roll details, averages, healing and kills are unavailable for episodes: ",src:"Data: <a href='https://www.omenarchive.com'>The Omen Archive</a>, a fan project, with thanks. Unofficial fan site, not affiliated with Critical Role."}};
+const T={1:"The Fall of Thjazi Fang",2:"Broken Wing",3:"The Snipping of Shears",4:"Stone-Faced",5:"Branching Paths",7:"On the Scent",10:"Blood for Blood",15:"Flight to Castle Torch",16:"Visions of Shadow & Stone",17:"The Place of Wings",18:"Vindicta & Vale",19:"Hand & Wheel",20:"The Vanishing",21:"King of Cards",22:"The Point of No Return",23:"Buried Truths",24:"Good Tidings",25:"Targeted",32:"Road of Dreams"};
+let lang='fr',sort='dmg',t;
+const $=s=>document.querySelector(s),R=DATA.rows,eps=[...new Set(R.map(r=>r.e))].sort((a,b)=>a-b);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+function agg(rows){const o={n:0,tn:0,ts:0,rn:0,rs:0,n20:0,n1:0,dmg:0,max:0,heal:0,kill:0,hdy:0,taken:0,talk:0,sk:{}};
+for(const r of rows){for(const k of['talk','dmg','taken','n20','n1','heal','kill','hdy'])o[k]+=r[k];o.max=Math.max(o.max,r.max);
+for(const[s,v]of Object.entries(r.sk)){const x=o.sk[s]??=[0,0,0,0,0,0,0];v.forEach((n,i)=>x[i]+=n);['n','tn','ts','rn','rs'].forEach((k,i)=>o[k]+=v[i])}}
+if(rows.length&&rows.every(r=>DATA.bad.some(b=>b[0]==r.e)))for(const k of['n','max','heal','kill','hdy'])o[k]='-';
+o.tot=o.tn?o.ts/o.tn:null;o.nat=o.rn?o.rs/o.rn:null;return o}
+const fmt=(o,k)=>k=='nat'||k=='tot'?(o[k]==null?'-':`${o[k].toFixed(1)} <small>(${k=='nat'?o.rn:o.tn})</small>`):k=='talk'&&o[k]!==''?`${Math.floor(o[k]/3600)} h ${String(Math.floor(o[k]/60)%60).padStart(2,'0')}`:o[k];
+const av=c=>`<span class="av"><img src="img/${encodeURIComponent(c.toLowerCase())}.jpg" alt="" onerror="this.parentNode.textContent='${c[0].replace(/\W/,'?')}'">​</span>`;
+const link=c=>'#'+encodeURIComponent(c);
+const K=['talk','n','nat','tot','n20','n1','dmg','taken','max','heal','kill','hdy'],lab=k=>t[k=='n'?'rolls':k];
+function table(first,list,sortable){return`<div class="wrap"><table><tr><th>${first}</th>${K.map(k=>`<th ${sortable?`data-k="${k}" tabindex="0"`:''}>${lab(k)}${sortable&&k==sort?' ▾':''}</th>`).join('')}</tr>${list.map(([name,o])=>`<tr><td>${name}</td>${K.map(k=>`<td>${fmt(o,k)}</td>`).join('')}</tr>`).join('')}</table></div>`}
+function draw(){t=L[lang];const e=+$('#ep').value,rows=e?R.filter(r=>r.e==e):R,who=decodeURIComponent(location.hash.slice(1));
+document.documentElement.lang=lang;$('#title').textContent=t.title;$('#lang').textContent=lang=='fr'?'English':'Français';
+$('#ep').innerHTML=`<option value="0">${t.all}</option>`+eps.map(n=>`<option value="${n}">${t.ep} ${n}${T[n]?': '+T[n]:''}</option>`).join('');$('#ep').value=e;
+$('#foot').innerHTML=`<p>${t.bias}</p>${DATA.bad.length?`<p>${t.bad}${DATA.bad.map(b=>b[0]).join(', ')}.</p>`:''}<p>${t.src}</p>`;
+if(R.some(r=>r.c==who)){const mine=R.filter(r=>r.c==who),sel=rows.filter(r=>r.c==who),o=agg(sel);
+$('#app').innerHTML=`<p><a href="#">${t.back}</a></p><div class="big">${av(who)}<div><h2>${esc(who)}</h2><small>${esc(mine[0].p)}</small></div></div>
+<div class="sum">${K.map(k=>`<div><b>${fmt(o,k)}</b>${lab(k)}</div>`).join('')}</div>
+<h2>${t.skill}</h2>${table(t.skill,Object.entries(o.sk).sort((a,b)=>b[1][0]-a[1][0]).map(([s,v])=>[esc(s),agg([{talk:0,dmg:0,taken:0,n20:v[5],n1:v[6],max:0,heal:0,kill:0,hdy:0,sk:{[s]:v}}])]).map(([s,a])=>[s,Object.assign(a,{talk:'',dmg:'',taken:'',max:'',heal:'',kill:'',hdy:''})]))}
+<h2>${t.byep}</h2>${table(t.ep,mine.sort((a,b)=>a.e-b.e).map(r=>[r.e,agg([r])]))}`;return}
+const list=[...new Set(rows.map(r=>r.c))].map(c=>[c,agg(rows.filter(r=>r.c==c))]),min=e?3:15,all=agg(rows);
+const board=k=>{const q=list.filter(([,o])=>k=='nat'||k=='tot'?(k=='nat'?o.rn:o.tn)>=min:o[k]>0).sort((a,b)=>b[1][k]-a[1][k]).slice(0,5);
+return`<section class="board"><h3>${lab(k)}</h3>${q.map(([c,o])=>`<a class="r" href="${link(c)}">${av(c)}<span>${esc(c)}</span><b>${fmt(o,k)}</b></a>`).join('')||'-'}</section>`};
+$('#app').innerHTML=`<div class="sum"><div><b>${fmt({talk:Object.entries(DATA.dm).reduce((s,[k,v])=>s+(!e||+k==e?v:0),0)},'talk')}</b>${t.dm}</div>${['n','n20','n1','dmg','taken','heal','kill'].map(k=>`<div><b>${all[k]}</b>${lab(k)}</div>`).join('')}</div>
+<p><small>${t.min.replace('{n}',min)}</small></p><div class="grid">${['talk','dmg','taken','n20','n1','nat','tot','max','heal','kill','hdy','n'].map(board).join('')}</div>
+<h2>${t.tab}</h2>${table(t.who,list.sort((a,b)=>(b[1][sort]??-1)-(a[1][sort]??-1)).map(([c,o])=>[`<a class="r" href="${link(c)}">${av(c)}${esc(c)}</a>`,o]),true)}`;
+document.querySelectorAll('th[data-k]').forEach(h=>h.onclick=h.onkeydown=ev=>{if(ev.key&&ev.key!='Enter')return;sort=h.dataset.k;draw()})}
+$('#ep').innerHTML='<option value="0"></option>';
+$('#ep').onchange=draw;$('#lang').onclick=()=>{lang=lang=='fr'?'en':'fr';draw()};onhashchange=()=>{draw();scrollTo(0,0)};draw();
+</script></body></html>
