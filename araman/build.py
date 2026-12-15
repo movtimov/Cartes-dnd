@@ -105,5 +105,21 @@ print("Recoupement dégâts ép. 5-25 :", check, "(publié : 1608)")
 print("Épisodes exclus (copie, original) :", bad)
 print("\n".join(warn))
 # Familiers et compagnons retirés : seuls les 13 personnages principaux
-data = dict(rows=[a for a in rows.values() if a["c"] in MAIN.values()], bad=bad, check=check, dm=dm)
-open("data.js", "w").write("window.DATA=" + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + ";")
+crit = {k: pd.read_excel(DIR + "C4_Crits.ods", sheet_name=s, engine="odf", index_col=0).loc["DM"] for k, s in [("n20", "Nat_20_totals"), ("n1", "Nat_1_totals")]}
+dmrows = []
+for ep, t in dm.items():
+    a = dict(new(ep, "DM"), talk=t)
+    for k in crit: a[k] = num(crit[k].get(f"C4E{ep:03}")) or 0
+    for r in d[(d.Player == "Brennan") & (d.Episode == f"C4E{ep:03}")].to_dict("records"):
+        tot, raw, res = num(r["Dice Total"]), num(r["Dice Raw"]), str(r["Success/Fail"])
+        typ = r["Type of Roll"] if isinstance(r["Type of Roll"], str) else "Attack"
+        if tot is None and raw is None: continue
+        s = a["sk"].setdefault(typ, [0]*8); s[0] += 1
+        if tot is not None: s[1] += 1; s[2] += tot
+        if "Save" in typ and res in ("Success", "Fail"): k = "ok" if res == "Success" else "ko"; a[k] = a.get(k, 0) + 1
+    dmrows.append(a)
+data = dict(rows=dmrows + [a for a in rows.values() if a["c"] in MAIN.values()], bad=bad, check=check, dm=dm)
+# données intégrées à la page : un seul fichier à publier
+tag = '<script id="data">window.DATA=' + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + ';</script>'
+page = open("index.html", encoding="utf-8").read()
+open("index.html", "w", encoding="utf-8").write(re.sub(r'<script id="data">.*?</script>', lambda m: tag, page, flags=re.S))
